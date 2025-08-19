@@ -15,12 +15,20 @@ class NoteController extends Controller
     public function index(Request $request)
     {
         $data = Note::query()
-                    ->whereAny([
-                        'title',
-                        'description'
-                    ], 'like', "%{$request->search}%")
-                    ->latest()
-                    ->paginate(10);
+            ->whereAny([
+                'title',
+                'description'
+            ], 'like', "%{$request->search}%")
+            ->latest()
+            ->paginate(10);
+
+        $note = Note::query()->latest()->first();
+        // dd([
+        //     $note,
+        //     $note->audits,
+        //     $note->audits()->first(),
+        //     $note->audits()->latest()->first(),
+        // ]);
 
         return view('note.index', compact('data'));
     }
