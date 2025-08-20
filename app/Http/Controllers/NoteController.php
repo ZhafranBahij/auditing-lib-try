@@ -28,6 +28,7 @@ class NoteController extends Controller
         //     $note->audits,
         //     $note->audits()->first(),
         //     $note->audits()->latest()->first(),
+        //     $note->audits()->latest()->first()->old_values['title'],
         // ]);
 
         return view('note.index', compact('data'));
